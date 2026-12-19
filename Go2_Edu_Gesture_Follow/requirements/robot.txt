@@ -1,0 +1,10 @@
+# WSL / lab Ubuntu env (.venv-wsl) only. Robot work is gate G1+ (docs/APPROVALS.md).
+-r base.txt
+cyclonedds==0.10.2
+# unitree_sdk2py is not on PyPI. Install it from a clone of
+# https://github.com/unitreerobotics/unitree_sdk2_python (in third_party/, never edited):
+#   pip install -e third_party/unitree_sdk2_python
+# for the full program on the robot's camera (gestures + window):
+mediapipe
+pygame
+onnxruntime

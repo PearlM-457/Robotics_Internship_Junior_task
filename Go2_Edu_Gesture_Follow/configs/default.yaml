@@ -1,0 +1,79 @@
+# General settings: camera, models, loop rates.
+# Speeds and safety limits are NOT here: see safety.yaml (owner-approved only).
+
+camera:
+  webcam_index: 0         # OpenCV device number of the laptop webcam
+  width: 640               # requested frame width [px]
+  height: 480              # requested frame height [px]
+  hfov_webcam_deg: 70.0    # horizontal field of view of the webcam [deg]; check the spec, refine in calibration
+  hfov_go2_deg: 120.0      # horizontal field of view of the Go2 front camera [deg] (approximate)
+
+models:
+  person_pose: data/models/yolo11n-pose.onnx       # YOLO11n-pose as ONNX: person boxes + 17 keypoints (no PyTorch)
+  gesture: data/models/gesture_recognizer.task     # MediaPipe Gesture Recognizer (downloaded by apps/setup_models.py)
+  hand_shapes: data/models/hand_shapes.npz         # our own hand-shape classifier (apps/train_hand_shapes.py); missing = "forward" off
+
+perception:
+  conf: 0.45               # minimum detection confidence (0..1)
+  iou: 0.5                 # overlap above which two boxes are the same person (non-max suppression)
+  person_height_m: 1.70    # assumed height of a person, for distance from box height [m]
+  track_iou_min: 0.25      # a detection continues a track if boxes overlap at least this much
+  track_max_lost: 15       # frames a track survives without a matching detection
+  camera_x_webcam_m: 0.0   # camera position ahead of the robot centre: webcam (we are the robot) [m]
+  camera_x_go2_m: 0.326    # Go2 front camera, ahead of the body centre [m]
+  reid_threshold: 0.5      # clothes-colour similarity needed to re-lock a lost target (0..1)
+  reid_window_s: 120.0     # owner protection: after losing the boss, look only for them this long [s]
+
+gestures:                  # cheat sheet: docs/gestures.md
+  mapping:                 # raw gesture -> Command (change freely)
+    Open_Palm: stop                    # hand: always works, even when paused
+    Closed_Fist: sit                   # hand
+    Thumb_Up: stand                    # hand
+    forward: follow_behind             # hand: Unitree's "Forward" (bent hand); needs the trained hand-shape model
+    Pointing_Up: follow_behind         # hand: backup for "forward" (remove this line if you don't want it)
+    Victory_left: follow_diagonal_left   # two fingers with your LEFT hand
+    Victory_right: follow_diagonal_right # two fingers with your RIGHT hand
+    arm_out_left: follow_side_left     # body: left arm straight out sideways
+    arm_out_right: follow_side_right   # body: right arm straight out sideways
+    heart: heart                       # both hands: index tips + thumb tips touching
+    ILoveYou: heart                    # ONE hand: 🤟 thumb + index + pinky out (MediaPipe built-in); added 2026-12-18 because the two-hand heart is rarely seen from the robot
+    dance: dance                       # body: both hands above shoulders, moving, ~2 s
+    # crossed_arms: pause              # OFF (12 Dec): not needed, ✋ stop is enough; key X still pauses. Remove the # to turn on.
+    greet: hello                       # both hands: palms pressed together (Unitree's "Greet") -> the dog waves
+    Thumb_Down: back_up                # ONE hand: 👎 -> walk back up to 1 m (LiDAR must say clear). 2026-12-18: replaces two_palms, which fired by mistake during other two-hand gestures
+    # two_palms: back_up               # OFF (2026-12-18): seen 473x in one run, often during heart/photo; stopped the following 4x
+    photograph: photo                  # both hands: finger frame, two "L" shapes (Unitree's "Photograph")
+  min_score: 0.5           # ignore hand gestures recognised with less confidence (0..1). Was 0.6: robot-camera hands scored 0.50-0.62 (2026-12-16)
+  hold_s: 0.6              # a gesture must be held this long before its Command fires [s]
+  stop_hold_s: 0.3         # ...except "stop", which fires faster [s]
+  pause_hold_s: 1.2        # ...and "pause", which must be deliberate (no accidental pauses) [s]
+  repeat_block_s: 2.0      # the same Command can't fire again within this time [s]
+  only_target: true        # when a target is locked, only accept that person's gestures
+  shape_min_prob: 0.8      # our hand-shape model must be this sure (0..1) before "forward" counts
+
+photos:                    # the photo gesture: full camera frames, saved ONLY on this laptop (never on the robot, never uploaded)
+  countdown_s: 3.0         # time to pose after the gesture fires [s]
+  burst: 3                 # photos per gesture
+  interval_s: 3.0          # time between photos in a burst [s]: time to change pose
+  max_per_session: 30      # at most this many photos per run, then the gesture is ignored
+  folder: data/photos      # one sub-folder per day; delete whenever you like
+
+rates:
+  perception_hz: 15.0      # target perception rate [Hz]
+  control_hz: 20.0         # control loop rate [Hz]; safe_move watchdog must be slower than this
+
+lidar:                     # which LiDAR the people-finder uses (docs/research/lidar.md)
+  kind: 3d                 # 3d = Unitree L1 at the chin; 2d = flat scanner on top (the lab's SLAM one)
+  plane_height_m: 0.55     # 2d only: height of the scan above the ground [m]; measure it on the robot
+
+sim:
+  dt: 0.02                 # 2D sim fixed time step [s] (50 Hz)
+  robot_tau_s: 0.3         # robot speed reaches ~63 % of a new command after this time [s] (first-order lag)
+  cmd_delay_s: 0.1         # time from sending a command until the robot starts reacting [s]
+  person_speed: 0.35       # walking speed of the scripted person [m/s]; slow, because our cap is 0.4 m/s for now
+  perception:              # fake camera; field of view comes from camera.hfov_go2_deg
+    max_range_m: 8.0       # people further than this are not detected [m]
+    delay_s: 0.12          # age of a detection when it arrives [s]
+    noise_pos_m: 0.05      # std. dev. of position noise [m]
+    noise_heading_rad: 0.15  # std. dev. of the person-heading noise [rad]
+    dropout_prob: 0.05     # chance a detection is randomly missed (0..1)

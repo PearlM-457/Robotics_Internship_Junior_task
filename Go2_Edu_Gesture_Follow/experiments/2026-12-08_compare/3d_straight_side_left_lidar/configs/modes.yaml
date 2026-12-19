@@ -1,0 +1,48 @@
+# Where the robot should stand relative to the person, per follow mode.
+# Offsets are in the PERSON's frame: dx forward of the person (negative = behind),
+# dy to the person's left (negative = right). Metres.
+
+modes:
+  track:                   # turn in place to face the person, do not translate
+    dx: 0.0
+    dy: 0.0
+    translate: false
+  behind:                  # walk straight behind the person
+    dx: -1.2
+    dy: 0.0
+    translate: true
+  diagonal:                # behind and to the person's right, stays in camera view
+    dx: -0.9
+    dy: -0.6
+    translate: true
+  side_left:               # beside the person, on their left
+    dx: 0.0
+    dy: 0.8
+    translate: true
+  side_right:              # beside the person, on their right
+    dx: 0.0
+    dy: -0.8
+    translate: true
+
+default_mode: behind       # mode used when "follow" fires with no mode chosen yet
+
+# How the follow controller reaches the target point (control/follow_controller.py).
+controller:
+  kp_lin: 1.5              # forward/sideways speed per metre of position error [1/s]
+  ki_lin: 0.6              # extra push per (metre x second) of lasting position error [1/s^2]; removes steady lag
+  i_max: 0.4               # cap on that extra push [m/s]
+  kp_yaw: 2.0              # turn rate per radian of heading error [1/s]
+  deadband_m: 0.08         # closer than this to the target point -> don't translate [m]
+  deadband_yaw_rad: 0.05   # heading error smaller than this -> don't turn [rad]
+  accel_lin: 1.0           # max change of vx or vy per second [m/s^2] (smooth starts/stops)
+  accel_yaw: 2.0           # max change of vyaw per second [rad/s^2]
+  heading_filter_tau_s: 0.4  # smoothing of the person's (noisy) facing direction [s]
+  stale_s: 0.5             # person not updated for this long -> controller asks for zero [s]
+  approach_stop_m: 0.75    # never move TOWARDS the person when closer than this [m] (safe_move stops at 0.5)
+  approach_gain: 1.0       # allowed approach speed per metre of distance above approach_stop_m [1/s]
+  on_approach: hold        # person comes closer than approach_stop_m: "hold" = stand still (pet-friendly),
+                           # "back_off" = slowly step back (no rear sensing until LiDAR, so off by default)
+  back_off_speed: 0.2      # max backing-away speed for "back_off" [m/s]
+  search_vyaw: 0.3         # target lost: turn on the spot this fast towards where the person was last seen [rad/s]
+  search_max_s: 8.0        # ...for at most this long; safety.yaml caps both too [s]
+  keep_in_view_deg: 40.0   # side modes: turn so the person stays within this angle of the nose [deg]

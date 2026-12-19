@@ -1,0 +1,4 @@
+# Shared by both environments.
+numpy
+pyyaml
+opencv-python

@@ -1,0 +1,15 @@
+# SAFETY LIMITS. Owner-approved only: never raise a value without Marvarid's explicit OK.
+# Every VelocityCmd passes through control/safe_move.py, which enforces these.
+
+vx_max: 0.4                # max |forward/back speed| [m/s]
+vy_max: 0.3                # max |sideways speed| [m/s]
+vyaw_max: 0.6              # max |turn rate| [rad/s]
+v_total_max: 0.4           # max total walking speed sqrt(vx^2 + vy^2) [m/s]; stops diagonal moves reaching 0.5
+watchdog_s: 0.5            # no new command for this long -> stop [s]
+min_distance_m: 0.5        # person closer than this -> stop [m]
+lost_target_stop_s: 1.0    # target unseen for this long -> stop [s]
+search_vyaw_max: 0.3        # target lost: may turn ON THE SPOT (no walking) at most this fast to look for the person [rad/s]
+search_max_s: 8.0          # ...for at most this long after the person was last seen, then full stop [s]
+back_off_max: 0.2          # person closer than min_distance_m: moving straight AWAY from them is still allowed, at most this fast [m/s]
+tricks_min_distance_m: 1.5 # tricks (heart, dance) only if the person is at least this far away [m]
+tricks_on_real_robot: true   # owner-approved only: Marvarid switched ON on 2026-12-18 for heart + hello (dance stays off, see io/go2.py REAL_TRICKS)

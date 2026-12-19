@@ -1,0 +1,42 @@
+# Data and outside code (CLAUDE.md §4)
+# data/ stays private (photos, recordings, relay logs, hand recordings) EXCEPT the two small
+# models people need to run the project. The MediaPipe model is downloaded by setup_models.py.
+data/*
+!data/models/
+data/models/*
+!data/models/yolo11n-pose.onnx
+!data/models/hand_shapes.npz
+!data/relay_*.csv
+third_party/
+experiments/*/raw/
+
+# PRIVATE: camera videos and photos of people are never published.
+# Kept (text, no pictures): events.jsonl, frames.jsonl (picture times), relay logs
+# (data/relay_*.csv: commanded vs measured robot speed).
+experiments/**/*.mp4
+experiments/**/*.avi
+experiments/**/*.jpg
+experiments/**/*.png
+*.mp4
+!docs/media/*.mp4
+
+# Virtual environments
+.venv*/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Private working notes (not published)
+docs/later-todo.md

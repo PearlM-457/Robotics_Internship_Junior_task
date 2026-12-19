@@ -1,0 +1,11 @@
+hand-shape model, 2026-12-11 12:21
+labels: ['none', 'forward']
+
+test on unseen takes: 99.3 % right (678 hands)
+confusion (rows = true, columns = predicted):
+                  none   forward
+      none         360         0
+   forward           5       313
+'none' hands wrongly called forward (above shape_min_prob): 0.0 %
+
+model saved -> data\models\hand_shapes.npz

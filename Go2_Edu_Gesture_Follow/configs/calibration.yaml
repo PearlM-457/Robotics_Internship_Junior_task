@@ -1,0 +1,19 @@
+# distance = k / box height [px]; written by apps/calibrate_distance.py
+webcam:
+  k: 1050.1
+  samples:
+  - - 2.0
+    - 466.6
+  - - 2.5
+    - 462.6
+  - - 3.0
+    - 351.7
+webcam:3:
+  k: 1527.7
+  samples:
+  - - 1.5
+    - 711.5
+  - - 2.0
+    - 702.2
+  - - 3.0
+    - 697.0

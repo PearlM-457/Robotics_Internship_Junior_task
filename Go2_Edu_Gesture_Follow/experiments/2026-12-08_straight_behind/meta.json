@@ -1,0 +1,11 @@
+{
+  "scenario": "straight",
+  "mode": "behind",
+  "controller": "follow",
+  "start": "behind",
+  "seed": 0,
+  "dx": -1.2,
+  "dy": 0.0,
+  "translate": true,
+  "min_distance_m": 0.5
+}

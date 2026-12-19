@@ -1,0 +1,11 @@
+{
+  "scenario": "straight",
+  "mode": "side_left",
+  "robot": "mujoco_himloco",
+  "start": "in_position",
+  "seed": 0,
+  "dx": 0.0,
+  "dy": 0.8,
+  "translate": true,
+  "min_distance_m": 0.5
+}

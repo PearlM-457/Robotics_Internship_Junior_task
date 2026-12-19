@@ -1,0 +1,4 @@
+# Vision + gestures (Windows, .venv-win). No PyTorch: YOLO runs as ONNX.
+-r base.txt
+onnxruntime
+mediapipe

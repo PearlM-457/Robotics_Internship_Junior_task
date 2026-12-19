@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "companion"
+version = "0.1.0"
+description = "Go2 Companion: a Unitree Go2 EDU that follows a person and reacts to hand gestures."
+requires-python = ">=3.11"
+# Dependencies live in requirements/*.txt because Windows (.venv-win) and
+# WSL (.venv-wsl) need different sets. See README.md.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "apps"]
+
+[tool.ruff.lint]
+# E/F: errors, I: import order, B: common bugs, UP: modern syntax
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]   # tests import `companion` without needing `pip install -e .`
+addopts = "-ra"

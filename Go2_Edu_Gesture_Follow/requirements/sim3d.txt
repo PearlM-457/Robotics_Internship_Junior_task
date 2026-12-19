@@ -1,0 +1,2 @@
+# 3D Go2 simulator (MuJoCo). No PyTorch needed. -> .venv-win
+mujoco>=3.2

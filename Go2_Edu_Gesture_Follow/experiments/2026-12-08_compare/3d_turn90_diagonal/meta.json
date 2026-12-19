@@ -1,0 +1,11 @@
+{
+  "scenario": "turn90",
+  "mode": "diagonal",
+  "robot": "mujoco_himloco",
+  "start": "in_position",
+  "seed": 0,
+  "dx": -0.9,
+  "dy": -0.6,
+  "translate": true,
+  "min_distance_m": 0.5
+}

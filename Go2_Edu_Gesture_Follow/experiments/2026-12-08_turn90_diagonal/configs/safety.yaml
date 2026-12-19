@@ -1,0 +1,9 @@
+# SAFETY LIMITS. Owner-approved only: never raise a value without Marvarid's explicit OK.
+# Every VelocityCmd passes through control/safe_move.py, which enforces these.
+
+vx_max: 0.4                # max |forward/back speed| [m/s]
+vy_max: 0.3                # max |sideways speed| [m/s]
+vyaw_max: 0.6              # max |turn rate| [rad/s]
+watchdog_s: 0.5            # no new command for this long -> stop [s]
+min_distance_m: 0.5        # person closer than this -> stop [m]
+lost_target_stop_s: 1.0    # target unseen for this long -> stop [s]

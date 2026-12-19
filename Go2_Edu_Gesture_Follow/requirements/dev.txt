@@ -1,0 +1,5 @@
+# Tools for testing, linting and the 2D sim view.
+pytest
+ruff
+matplotlib
+pygame
